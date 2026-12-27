@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@shared/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Contacto — Feria Hola Chao"
+  description="Contacto para prensa, alianzas, espacios culturales y dudas generales sobre Feria Hola Chao."
+>
+  <div
+    style="max-width: 52rem; margin-inline: auto; padding: var(--hc-space-8) var(--hc-space-4) var(--hc-space-16); display: flex; flex-direction: column; gap: var(--hc-space-6);"
+  >
+    <h1 style="font-size: var(--hc-text-xl); text-transform: uppercase;">Contacto</h1>
+    <p style="font-size: var(--hc-text-lg);">
+      ¿Tienes dudas sobre el festival en Concepción, prensa, colaboraciones o espacios? Escríbenos
+      directamente.
+    </p>
+
+    <section
+      aria-label="Canales de contacto"
+      style="background: var(--hc-pink-soft); border: var(--hc-border-width) solid var(--hc-border); border-radius: var(--hc-radius-md); padding: var(--hc-space-6); display: flex; flex-direction: column; gap: var(--hc-space-3);"
+    >
+      <p>
+        <strong>Correo general:</strong>{' '}
+        <a href="mailto:hola@feriaholachao.cl">hola@feriaholachao.cl</a>
+      </p>
+      <p>
+        <strong>Instagram:</strong>{' '}
+        <a href="https://instagram.com/feriaholachao" target="_blank" rel="noreferrer">
+          @feriaholachao
+        </a>
+      </p>
+      <p><strong>Territorio:</strong> Concepción & Santiago, Chile.</p>
+    </section>
+  </div>
+</BaseLayout>

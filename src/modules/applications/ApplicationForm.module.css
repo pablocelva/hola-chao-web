@@ -1,0 +1,81 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hc-space-6);
+  background-color: var(--hc-surface);
+  border: var(--hc-border-width) solid var(--hc-border);
+  border-radius: var(--hc-radius-md);
+  padding: var(--hc-space-8) var(--hc-space-6);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: var(--hc-space-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hc-space-2);
+}
+
+.label {
+  font-weight: 700;
+  font-size: var(--hc-text-sm);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: var(--hc-space-3);
+  border: var(--hc-border-width) solid var(--hc-border);
+  border-radius: var(--hc-radius-sm);
+  background-color: var(--hc-paper);
+  color: var(--hc-ink);
+}
+
+.textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.errorText {
+  color: var(--hc-error);
+  font-size: var(--hc-text-xs);
+  font-weight: 600;
+}
+
+.submitBtn {
+  align-self: flex-start;
+  background-color: var(--hc-ink);
+  color: var(--hc-paper);
+  border: var(--hc-border-width) solid var(--hc-border);
+  border-radius: var(--hc-radius-pill);
+  padding: var(--hc-space-3) var(--hc-space-8);
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.submitBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.statusBox {
+  padding: var(--hc-space-4);
+  border: var(--hc-border-width) solid var(--hc-border);
+  border-radius: var(--hc-radius-sm);
+  font-weight: 600;
+}
+
+.statusSuccess {
+  background-color: var(--hc-cyan-pastel);
+}
+
+.statusError {
+  background-color: var(--hc-pink-soft);
+  color: var(--hc-error);
+}

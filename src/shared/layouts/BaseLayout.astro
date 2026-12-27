@@ -1,6 +1,8 @@
 ---
 import '@shared/styles/tokens.css';
 import '@shared/styles/global.css';
+import SiteHeader from '@shared/ui/SiteHeader.astro';
+import SiteFooter from '@shared/ui/SiteFooter.astro';
 
 interface Props {
   title: string;
@@ -21,8 +23,12 @@ const {
     <meta name="description" content={description} />
     <title>{title}</title>
   </head>
-  <body>
+  <body style="display: flex; flex-direction: column; min-height: 100dvh;">
     <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
-    <slot />
+    <SiteHeader />
+    <main id="contenido-principal" style="flex: 1;">
+      <slot />
+    </main>
+    <SiteFooter />
   </body>
 </html>

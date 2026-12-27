@@ -1,16 +1,25 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-test.describe('Home — Feria Hola Chao', () => {
-  test('renderiza el título principal y cumple accesibilidad WCAG 2.2 AA', async ({ page }) => {
-    await page.goto('/');
+const PUBLIC_ROUTES = [
+  { path: '/', heading: /Festival Hola Chao Concepción/i },
+  { path: '/info', heading: /Desde 2009 impulsando el diseño independiente/i },
+  { path: '/postular', heading: /Postula a Festival Hola Chao Concepción/i },
+  { path: '/contacto', heading: /Contacto/i },
+];
 
-    await expect(page.getByRole('heading', { level: 1, name: /Feria Hola Chao/i })).toBeVisible();
+test.describe('Rutas públicas — Feria Hola Chao (Fase 1)', () => {
+  for (const route of PUBLIC_ROUTES) {
+    test(`${route.path} renderiza correctamente y cumple WCAG 2.2 AA`, async ({ page }) => {
+      await page.goto(route.path);
 
-    const accessibilityScanResults = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
-      .analyze();
+      await expect(page.getByRole('heading', { level: 1, name: route.heading })).toBeVisible();
 
-    expect(accessibilityScanResults.violations).toEqual([]);
-  });
+      const accessibilityScanResults = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+
+      expect(accessibilityScanResults.violations).toEqual([]);
+    });
+  }
 });

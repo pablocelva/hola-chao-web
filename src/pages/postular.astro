@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@shared/layouts/BaseLayout.astro';
+import ApplicationForm from '@modules/applications/ApplicationForm';
+import { CURRENT_EDITION } from '@modules/editions/data';
+---
+
+<BaseLayout
+  title="Postular — Feria Hola Chao"
+  description="Postula tu proyecto de dibujo, diseño, manufactura o música a la próxima edición de Feria Hola Chao."
+>
+  <div
+    style="max-width: 52rem; margin-inline: auto; padding: var(--hc-space-8) var(--hc-space-4) var(--hc-space-16); display: flex; flex-direction: column; gap: var(--hc-space-6);"
+  >
+    <header style="display: flex; flex-direction: column; gap: var(--hc-space-3);">
+      <h1 style="font-size: var(--hc-text-xl); text-transform: uppercase;">
+        Postula a {CURRENT_EDITION.title}
+      </h1>
+      <p>
+        Completa el formulario con los datos de tu proyecto. Te enviaremos un correo de confirmación
+        al recibir tu postulación.
+      </p>
+    </header>
+
+    <ApplicationForm
+      client:load
+      editionId={CURRENT_EDITION.id}
+      editionTitle={CURRENT_EDITION.title}
+    />
+  </div>
+</BaseLayout>

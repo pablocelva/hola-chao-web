@@ -1,0 +1,57 @@
+---
+import BaseLayout from '@shared/layouts/BaseLayout.astro';
+import styles from './info.module.css';
+---
+
+<BaseLayout
+  title="Sobre la Feria — Feria Hola Chao"
+  description="Historia de Feria Hola Chao desde 2009 en Concepción y Santiago, propuesta curatorial y preguntas frecuentes."
+>
+  <div class={styles.container}>
+    <section class={styles.headerBlock} aria-labelledby="info-title">
+      <h1 id="info-title" class={styles.title}>Desde 2009 impulsando el diseño independiente</h1>
+      <p class={styles.lead}>
+        Feria Hola Chao nace en Concepción como un espacio autogestionado de encuentro para
+        ilustradores, diseñadores, editoriales, oficios locales y música independiente, expandiendo
+        sus ediciones también a Santiago.
+      </p>
+    </section>
+
+    <section class={styles.twoCol} aria-label="Propuesta de la feria">
+      <article class={styles.panel}>
+        <h2>Propuesta Curatorial</h2>
+        <p>
+          Priorizamos proyectos de autoría propia, manufactura local, dibujo, gráfica experimental y
+          ediciones limitadas, fomentando el vínculo directo entre creadores y público.
+        </p>
+      </article>
+
+      <article class={styles.panel}>
+        <h2>Festival en Concepción</h2>
+        <p>
+          Gracias al fondo adjudicado para nuestra próxima edición en Concepción, integramos feria de
+          diseño, música en vivo y este nuevo archivo digital para documentar nuestra historia.
+        </p>
+      </article>
+    </section>
+
+    <section aria-labelledby="faq-title">
+      <h2 id="faq-title" class={styles.title} style="margin-bottom: var(--hc-space-4);">
+        Preguntas frecuentes
+      </h2>
+      <div class={styles.faqList}>
+        <details class={styles.faqItem}>
+          <summary>¿La entrada a la feria es gratuita?</summary>
+          <p>Sí, Feria Hola Chao es un evento abierto a todo público con entrada liberada.</p>
+        </details>
+        <details class={styles.faqItem}>
+          <summary>¿Cómo puedo postular con mi marca o proyecto?</summary>
+          <p>
+            Completa el formulario en la sección <a href="/postular">Postular</a>. Revisamos todas
+            las postulaciones según coherencia curatorial y cupos disponibles por edición.
+          </p>
+        </details>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

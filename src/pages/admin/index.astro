@@ -1,0 +1,55 @@
+---
+import { createClient } from '@supabase/supabase-js';
+import BaseLayout from '@shared/layouts/BaseLayout.astro';
+import AdminDashboard, { type AdminApplicationRow } from '@modules/admin/AdminDashboard';
+
+export const prerender = false;
+
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
+const supabaseKey = import.meta.env.SUPABASE_SERVICE_ROLE_KEY;
+const isSupabaseConfigured = Boolean(supabaseUrl && supabaseKey);
+
+let applications: AdminApplicationRow[] = [
+  {
+    id: 'demo-app-01',
+    brand_name: 'Taller Risografía Sur',
+    contact_name: 'Camila Rojas',
+    email: 'camila@risosur.cl',
+    city: 'Concepción',
+    category: 'ilustracion',
+    instagram_handle: '@risosur.cl',
+    status: 'pending',
+  },
+];
+
+if (isSupabaseConfigured) {
+  const supabase = createClient(supabaseUrl, supabaseKey);
+  const { data } = await supabase
+    .from('applications')
+    .select('id, brand_name, contact_name, email, city, category, instagram_handle, status')
+    .order('created_at', { ascending: false });
+
+  if (data) {
+    applications = data as AdminApplicationRow[];
+  }
+}
+---
+
+<BaseLayout title="Panel Admin — Feria Hola Chao">
+  <div
+    style="max-width: var(--hc-max-width); margin-inline: auto; padding: var(--hc-space-8) var(--hc-space-4) var(--hc-space-16); display: flex; flex-direction: column; gap: var(--hc-space-6);"
+  >
+    <header style="display: flex; flex-direction: column; gap: var(--hc-space-2);">
+      <h1 style="font-size: var(--hc-text-xl); text-transform: uppercase;">
+        Panel Admin · Hola Chao
+      </h1>
+      <p>Gestión de postulaciones de expositores y estados de revisión.</p>
+    </header>
+
+    <AdminDashboard
+      client:load
+      initialApplications={applications}
+      isSupabaseConfigured={isSupabaseConfigured}
+    />
+  </div>
+</BaseLayout>

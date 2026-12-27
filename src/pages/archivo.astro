@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@shared/layouts/BaseLayout.astro';
+import ArchiveGallery from '@modules/archive/ArchiveGallery';
+import { ARCHIVE_SEED_ITEMS } from '@modules/archive/data';
+---
+
+<BaseLayout
+  title="Archivo 2009–2027 — Feria Hola Chao"
+  description="Archivo histórico de afiches, expositores, música en vivo y registros de Feria Hola Chao en Concepción y Santiago desde 2009."
+>
+  <div
+    style="max-width: var(--hc-max-width); margin-inline: auto; padding: var(--hc-space-8) var(--hc-space-4) var(--hc-space-16); display: flex; flex-direction: column; gap: var(--hc-space-6);"
+  >
+    <header style="display: flex; flex-direction: column; gap: var(--hc-space-3);">
+      <h1 style="font-size: var(--hc-text-xl); text-transform: uppercase;">Archivo 2009–2027</h1>
+      <p style="max-width: 60ch;">
+        Memoria visual y documental de nuestras ediciones en Concepción y Santiago. Filtra por
+        ciudad, año o tipo de registro.
+      </p>
+    </header>
+
+    <ArchiveGallery client:load items={ARCHIVE_SEED_ITEMS} />
+  </div>
+</BaseLayout>

@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 
 const PUBLIC_ROUTES = [
   { path: '/', heading: /Festival Hola Chao Concepción/i },
+  { path: '/archivo', heading: /Archivo 2009–2027/i },
   { path: '/info', heading: /Desde 2009 impulsando el diseño independiente/i },
   { path: '/postular', heading: /Postula a Festival Hola Chao Concepción/i },
   { path: '/contacto', heading: /Contacto/i },

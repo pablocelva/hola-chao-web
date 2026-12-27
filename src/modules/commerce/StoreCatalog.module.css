@@ -1,0 +1,113 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--hc-space-8);
+}
+
+@media (min-width: 56rem) {
+  .layout {
+    grid-template-columns: 1fr 20rem;
+    align-items: start;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: var(--hc-space-6);
+}
+
+.card {
+  background-color: var(--hc-surface);
+  border: var(--hc-border-width) solid var(--hc-border);
+  border-radius: var(--hc-radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.thumb {
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(135deg, var(--hc-pink-pastel), var(--hc-cyan-pastel));
+  border-bottom: var(--hc-border-width) solid var(--hc-border);
+  padding: var(--hc-space-4);
+  display: flex;
+  align-items: flex-end;
+  font-family: var(--hc-font-display);
+  font-weight: 800;
+  font-size: var(--hc-text-xs);
+  text-transform: uppercase;
+}
+
+.body {
+  padding: var(--hc-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--hc-space-2);
+  flex: 1;
+}
+
+.titleLink {
+  font-family: var(--hc-font-display);
+  font-size: var(--hc-text-lg);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.price {
+  font-weight: 700;
+  font-size: var(--hc-text-base);
+}
+
+.addBtn {
+  margin-top: auto;
+  background-color: var(--hc-ink);
+  color: var(--hc-paper);
+  border: var(--hc-border-width) solid var(--hc-border);
+  border-radius: var(--hc-radius-pill);
+  padding: var(--hc-space-2) var(--hc-space-4);
+  font-size: var(--hc-text-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cart {
+  background-color: var(--hc-pink-soft);
+  border: var(--hc-border-width) solid var(--hc-border);
+  border-radius: var(--hc-radius-md);
+  padding: var(--hc-space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--hc-space-4);
+}
+
+.cartList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hc-space-2);
+  font-size: var(--hc-text-sm);
+}
+
+.cartItem {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--hc-space-2);
+}
+
+.checkoutBtn {
+  display: inline-flex;
+  justify-content: center;
+  background-color: var(--hc-cyan-pastel);
+  color: var(--hc-ink);
+  border: var(--hc-border-width) solid var(--hc-border);
+  border-radius: var(--hc-radius-pill);
+  padding: var(--hc-space-3) var(--hc-space-4);
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-size: var(--hc-text-xs);
+}

@@ -3,9 +3,12 @@ import styles from './SiteHeader.module.css';
 
 const pathname = Astro.url.pathname;
 
+const enableStore = import.meta.env.PUBLIC_ENABLE_STORE === 'true';
+
 const links = [
   { href: '/', label: 'Inicio' },
   { href: '/archivo', label: 'Archivo' },
+  ...(enableStore ? [{ href: '/tienda', label: 'Tienda' }] : []),
   { href: '/info', label: 'Info' },
   { href: '/postular', label: 'Postular' },
   { href: '/contacto', label: 'Contacto' },

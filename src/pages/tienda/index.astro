@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@shared/layouts/BaseLayout.astro';
+import { getCommerceProvider } from '@modules/commerce';
+import StoreCatalog from '@modules/commerce/StoreCatalog';
+
+const { provider, mode } = getCommerceProvider();
+const products = await provider.listProducts();
+---
+
+<BaseLayout
+  title="Tienda — Feria Hola Chao"
+  description="Tienda de diseño independiente, prints, fanzines y manufactura local de expositores de Feria Hola Chao."
+>
+  <div
+    style="max-width: var(--hc-max-width); margin-inline: auto; padding: var(--hc-space-8) var(--hc-space-4) var(--hc-space-16); display: flex; flex-direction: column; gap: var(--hc-space-6);"
+  >
+    <header style="display: flex; flex-direction: column; gap: var(--hc-space-2);">
+      <h1 style="font-size: var(--hc-text-xl); text-transform: uppercase;">
+        Tienda de Diseño Local
+      </h1>
+      <p>
+        Piezas de diseño, risografía y manufactura independiente.
+        {mode === 'mock' ? ' (Vista previa en modo demo — lista para conectar Shopify).' : ''}
+      </p>
+    </header>
+
+    <StoreCatalog client:load products={products} mode={mode} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@shared/layouts/BaseLayout.astro';
+import { getCommerceProvider } from '@modules/commerce';
+import { formatMoney } from '@modules/commerce/mockProvider';
+
+export async function getStaticPaths() {
+  const { provider } = getCommerceProvider();
+  const products = await provider.listProducts();
+  return products.map((product) => ({
+    params: { handle: product.handle },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+---
+
+<BaseLayout title={`${product.title} — Tienda Feria Hola Chao`} description={product.description}>
+  <div
+    style="max-width: 52rem; margin-inline: auto; padding: var(--hc-space-8) var(--hc-space-4) var(--hc-space-16); display: flex; flex-direction: column; gap: var(--hc-space-6);"
+  >
+    <a href="/tienda">← Volver a la tienda</a>
+    <h1 style="font-size: var(--hc-text-xl); text-transform: uppercase;">{product.title}</h1>
+    <p style="font-size: var(--hc-text-lg); font-weight: 700;">{formatMoney(product.price)}</p>
+    <p>{product.description}</p>
+    {product.exhibitorName && <p><strong>Expositor:</strong> {product.exhibitorName}</p>}
+  </div>
+</BaseLayout>

@@ -1,13 +1,21 @@
 ---
 import { createClient } from '@supabase/supabase-js';
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
-import AdminDashboard, { type AdminApplicationRow } from '@modules/admin/AdminDashboard';
+import { getAdminSession, isSupabaseConfigured } from '@modules/admin/auth';
+import AdminDashboard, {
+  type AdminApplicationRow,
+  type AdminArchiveRow,
+  type AdminEditionRow,
+} from '@modules/admin/AdminDashboard';
 
 export const prerender = false;
 
-const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL;
-const supabaseKey = import.meta.env.SUPABASE_SERVICE_ROLE_KEY;
-const isSupabaseConfigured = Boolean(supabaseUrl && supabaseKey);
+const session = await getAdminSession(Astro.cookies);
+if (!session.authenticated) {
+  return Astro.redirect('/admin/login');
+}
+
+const configured = isSupabaseConfigured();
 
 let applications: AdminApplicationRow[] = [
   {
@@ -22,16 +30,51 @@ let applications: AdminApplicationRow[] = [
   },
 ];
 
-if (isSupabaseConfigured) {
-  const supabase = createClient(supabaseUrl, supabaseKey);
-  const { data } = await supabase
-    .from('applications')
-    .select('id, brand_name, contact_name, email, city, category, instagram_handle, status')
-    .order('created_at', { ascending: false });
+let editions: AdminEditionRow[] = [
+  {
+    id: '550e8400-e29b-41d4-a716-446655440000',
+    slug: 'festival-concepcion-2027',
+    title: 'Festival Hola Chao Concepción',
+    city: 'Concepción',
+    venue: 'Por confirmar · Concepción, Biobío',
+    applications_open: true,
+  },
+];
 
-  if (data) {
-    applications = data as AdminApplicationRow[];
-  }
+let archiveItems: AdminArchiveRow[] = [
+  {
+    id: 'demo-arch-01',
+    year: 2026,
+    city: 'Santiago',
+    title: 'Afiche oficial 2 y 3 de Enero',
+    cloudinary_public_id: 'hola-chao/2026/afiche-santiago',
+  },
+];
+
+if (configured) {
+  const supabase = createClient(
+    import.meta.env.PUBLIC_SUPABASE_URL,
+    import.meta.env.SUPABASE_SERVICE_ROLE_KEY,
+  );
+
+  const [appsRes, edsRes, archRes] = await Promise.all([
+    supabase
+      .from('applications')
+      .select('id, brand_name, contact_name, email, city, category, instagram_handle, status')
+      .order('created_at', { ascending: false }),
+    supabase
+      .from('editions')
+      .select('id, slug, title, city, venue, applications_open')
+      .order('starts_at', { ascending: false }),
+    supabase
+      .from('archive_items')
+      .select('id, year, city, title, cloudinary_public_id')
+      .order('year', { ascending: false }),
+  ]);
+
+  if (appsRes.data) applications = appsRes.data as AdminApplicationRow[];
+  if (edsRes.data) editions = edsRes.data as AdminEditionRow[];
+  if (archRes.data) archiveItems = archRes.data as AdminArchiveRow[];
 }
 ---
 
@@ -43,13 +86,16 @@ if (isSupabaseConfigured) {
       <h1 style="font-size: var(--hc-text-xl); text-transform: uppercase;">
         Panel Admin · Hola Chao
       </h1>
-      <p>Gestión de postulaciones de expositores y estados de revisión.</p>
+      <p>Gestión de postulaciones, ediciones y archivo histórico.</p>
     </header>
 
     <AdminDashboard
       client:load
       initialApplications={applications}
-      isSupabaseConfigured={isSupabaseConfigured}
+      initialEditions={editions}
+      initialArchive={archiveItems}
+      isSupabaseConfigured={configured}
+      adminEmail={session.email ?? 'admin@feriaholachao.cl'}
     />
   </div>
 </BaseLayout>

@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { createClient } from '@supabase/supabase-js';
 import { z } from 'zod';
+import { getAdminSession } from '@modules/admin/auth';
 
 export const prerender = false;
 
@@ -8,7 +9,14 @@ const statusSchema = z.object({
   status: z.enum(['pending', 'approved', 'rejected', 'waitlist']),
 });
 
-export const PATCH: APIRoute = async ({ params, request }) => {
+export const PATCH: APIRoute = async ({ params, request, cookies }) => {
+  const session = await getAdminSession(cookies);
+  if (!session.authenticated) {
+    return new Response(JSON.stringify({ message: 'No autorizado.' }), {
+      status: 401,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  }
   const id = params.id;
   if (!id) {
     return new Response(JSON.stringify({ message: 'ID de postulación requerido.' }), {

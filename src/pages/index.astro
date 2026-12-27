@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@shared/layouts/BaseLayout.astro';
+import styles from './index.module.css';
+---
+
+<BaseLayout title="Feria Hola Chao — Dibujo, Diseño y Manufactura">
+  <div class={styles.page}>
+    <header class={styles.header}>
+      <a href="/" class={styles.brand}>Feria Hola Chao</a>
+      <nav aria-label="Navegación principal">
+        <ul class={styles.navList}>
+          <li><a href="#edicion">Edición Actual</a></li>
+          <li><a href="#postular">Postular</a></li>
+          <li><a href="#archivo">Archivo</a></li>
+          <li><a href="#info">Info</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenido-principal">
+      <section class={styles.hero} aria-labelledby="hero-title">
+        <span class={styles.badge}>Concepción · Santiago · Desde 2009</span>
+        <h1 id="hero-title" class={styles.title}>Feria Hola Chao</h1>
+        <p class={styles.subtitle}>
+          Dibujo, diseño, manufactura independiente y música local. Próximamente Festival Hola Chao
+          en Concepción.
+        </p>
+      </section>
+    </main>
+
+    <footer class={styles.footer}>
+      <p>Feria Hola Chao © 2009–2027 · Concepción, Chile.</p>
+      <p>Base arquitectura Fase 0</p>
+    </footer>
+  </div>
+</BaseLayout>

@@ -1,0 +1,55 @@
+/*
+ * Feria Hola Chao — Design Tokens (2027)
+ * Estética: Zine / Tie-dye / Risografía pastel + Minimalismo editorial (ref. Extra Vitamins)
+ * Accesibilidad: Texto en tinta negra (#111111) sobre fondos pastel garantiza contraste > 10:1 (WCAG AAA)
+ */
+
+:root {
+  /* Paleta Hola Chao */
+  --hc-pink-pastel: #f9a8d4;
+  --hc-pink-soft: #fce7f3;
+  --hc-cyan-pastel: #7dd3fc;
+  --hc-cyan-tie: #67e8f9;
+  --hc-paper: #fdfbf7;
+  --hc-surface: #ffffff;
+
+  /* Tintas de alto contraste */
+  --hc-ink: #111111;
+  --hc-ink-muted: #3f3f46;
+  --hc-border: #111111;
+
+  /* Estados semánticos */
+  --hc-focus: #111111;
+  --hc-error: #b91c1c;
+  --hc-success: #15803d;
+
+  /* Tipografía */
+  --hc-font-display: 'Space Grotesk', 'Arial Black', system-ui, -apple-system, sans-serif;
+  --hc-font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --hc-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Escala tipográfica fluida */
+  --hc-text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --hc-text-sm: clamp(0.875rem, 0.82rem + 0.25vw, 1rem);
+  --hc-text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --hc-text-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --hc-text-xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --hc-text-hero: clamp(2.5rem, 1.8rem + 3.5vw, 5rem);
+
+  /* Espaciado */
+  --hc-space-1: 0.25rem;
+  --hc-space-2: 0.5rem;
+  --hc-space-3: 0.75rem;
+  --hc-space-4: 1rem;
+  --hc-space-6: 1.5rem;
+  --hc-space-8: 2rem;
+  --hc-space-12: 3rem;
+  --hc-space-16: 4rem;
+
+  /* Layout y bordes */
+  --hc-max-width: 72rem;
+  --hc-radius-sm: 0.25rem;
+  --hc-radius-md: 0.75rem;
+  --hc-radius-pill: 9999px;
+  --hc-border-width: 2px;
+}

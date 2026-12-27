@@ -1,0 +1,74 @@
+.container {
+  max-width: 52rem;
+  margin-inline: auto;
+  padding: var(--hc-space-8) var(--hc-space-4) var(--hc-space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--hc-space-8);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hc-space-3);
+}
+
+.title {
+  font-size: var(--hc-text-xl);
+  text-transform: uppercase;
+}
+
+.lead {
+  font-size: var(--hc-text-lg);
+}
+
+.channelsBox {
+  background-color: var(--hc-pink-soft);
+  border: var(--hc-border-width) solid var(--hc-border);
+  border-radius: var(--hc-radius-md);
+  padding: var(--hc-space-6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--hc-space-4);
+  text-align: center;
+}
+
+.channelsTitle {
+  font-size: var(--hc-text-lg);
+  text-transform: uppercase;
+}
+
+.actionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--hc-space-3);
+}
+
+.pillAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--hc-space-2);
+  padding: var(--hc-space-2) var(--hc-space-4);
+  min-height: 2.75rem;
+  border: var(--hc-border-width) solid var(--hc-border);
+  border-radius: var(--hc-radius-pill);
+  background-color: var(--hc-paper);
+  color: var(--hc-ink);
+  font-weight: 700;
+  font-size: var(--hc-text-sm);
+  text-decoration: none;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.pillAction svg {
+  flex-shrink: 0;
+}
+
+.pillAction:hover {
+  background-color: var(--hc-cyan-pastel);
+}

@@ -1,4 +1,5 @@
 ---
+import { ClientRouter } from 'astro:transitions';
 import '@shared/styles/tokens.css';
 import '@shared/styles/global.css';
 import SiteHeader from '@shared/ui/SiteHeader.astro';
@@ -22,6 +23,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <ClientRouter />
   </head>
   <body style="display: flex; flex-direction: column; min-height: 100dvh;">
     <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
@@ -30,5 +32,32 @@ const {
       <slot />
     </main>
     <SiteFooter />
+    <script>
+      function initScrollReveal() {
+        const elements = document.querySelectorAll<HTMLElement>('[data-reveal]');
+        if (!elements.length) return;
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          elements.forEach((el) => el.setAttribute('data-reveal', 'visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.setAttribute('data-reveal', 'visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -32px 0px' },
+        );
+
+        elements.forEach((el) => observer.observe(el));
+      }
+
+      document.addEventListener('astro:page-load', initScrollReveal);
+    </script>
   </body>
 </html>

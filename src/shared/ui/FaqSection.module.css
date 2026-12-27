@@ -1,0 +1,33 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hc-space-4);
+}
+
+.title {
+  font-size: var(--hc-text-xl);
+  text-transform: uppercase;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--hc-space-4);
+}
+
+.item {
+  border: var(--hc-border-width) solid var(--hc-border);
+  border-radius: var(--hc-radius-md);
+  padding: var(--hc-space-4);
+  background-color: var(--hc-surface);
+}
+
+.item summary {
+  font-family: var(--hc-font-display);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.item p {
+  margin-top: var(--hc-space-3);
+}

@@ -2,6 +2,7 @@
 
 ![Astro](https://img.shields.io/badge/Astro-5.x-BC52EE?style=flat-square&logo=astro&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Zod](https://img.shields.io/badge/Validation-Zod-3E67B1?style=flat-square&logo=zod&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=111111)
 ![CSS Modules](https://img.shields.io/badge/CSS-Modules-000000?style=flat-square&logo=cssmodules&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS-3ECF8E?style=flat-square&logo=supabase&logoColor=111111)
@@ -93,5 +94,6 @@ La documentación del proyecto sigue los principios de **[Diátaxis](https://dia
   - [Arquitectura por Capas y Design System](docs/guides/architecture.md)
   - [Conexión a Servicios (Supabase, Cloudinary, Resend, Netlify, Shopify)](docs/guides/services-setup.md)
   - [Contratos API y Esquemas de Dominio](docs/guides/api-contracts.md)
+  - [Guía de Testing, QA y Accesibilidad (Vitest, V8, Playwright, axe-core)](docs/guides/testing-qa.md)
 - **Propuestas y Planes de Mejora (`/docs/proposals`):**
   - [0001 — Diagnóstico, Arquitectura 2027 y Roadmap](docs/proposals/0001-diagnostico-y-roadmap-2027.md)

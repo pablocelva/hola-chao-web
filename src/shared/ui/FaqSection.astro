@@ -1,0 +1,33 @@
+---
+import styles from './FaqSection.module.css';
+
+interface Props {
+  headingId?: string;
+}
+
+const { headingId = 'faq-title' } = Astro.props;
+---
+
+<section class={styles.section} aria-labelledby={headingId} data-reveal>
+  <h2 id={headingId} class={styles.title}>Preguntas frecuentes</h2>
+  <div class={styles.list}>
+    <details class={styles.item}>
+      <summary>¿La entrada a la feria es gratuita?</summary>
+      <p>Sí, Feria Hola Chao es un evento abierto a todo público con entrada liberada.</p>
+    </details>
+    <details class={styles.item}>
+      <summary>¿Cómo puedo postular con mi marca o proyecto?</summary>
+      <p>
+        Completa el formulario en la sección <a href="/postular">Postular</a>. Revisamos todas las
+        postulaciones según coherencia curatorial y cupos disponibles por edición.
+      </p>
+    </details>
+    <details class={styles.item}>
+      <summary>¿En qué ciudades se realiza Feria Hola Chao?</summary>
+      <p>
+        Nacimos en Concepción en 2009 y también realizamos ediciones en Santiago. Toda la memoria de
+        versiones anteriores está disponible en el <a href="/archivo">Archivo</a>.
+      </p>
+    </details>
+  </div>
+</section>

@@ -1,12 +1,16 @@
 ---
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
+import FaqSection from '@shared/ui/FaqSection.astro';
+import { ARCHIVE_SEED_ITEMS } from '@modules/archive/data';
 import { CURRENT_EDITION, FEATURED_CATEGORIES } from '@modules/editions/data';
 import styles from './index.module.css';
+
+const pastEditions = ARCHIVE_SEED_ITEMS.slice(0, 3);
 ---
 
 <BaseLayout title="Feria Hola Chao — Dibujo, Diseño y Manufactura">
   <div class={styles.container}>
-    <section class={styles.hero} aria-labelledby="hero-title">
+    <section class={styles.hero} aria-labelledby="hero-title" data-reveal="visible">
       <div class={styles.metaRow}>
         <span class={styles.badge}>Concepción · Santiago · Desde 2009</span>
         <span class={styles.badge}>{CURRENT_EDITION.entryLabel}</span>
@@ -19,7 +23,7 @@ import styles from './index.module.css';
       </div>
     </section>
 
-    <section aria-labelledby="que-es-title">
+    <section aria-labelledby="que-es-title" data-reveal>
       <h2 id="que-es-title" class={styles.sectionTitle}>Qué encuentras en Hola Chao</h2>
       <div class={styles.grid}>
         {
@@ -30,6 +34,45 @@ import styles from './index.module.css';
             </article>
           ))
         }
+      </div>
+    </section>
+
+    <section aria-labelledby="ediciones-pasadas-title" data-reveal>
+      <div class={styles.sectionHeader}>
+        <h2 id="ediciones-pasadas-title" class={styles.sectionTitle}>Ediciones anteriores</h2>
+        <a href="/archivo" class={styles.secondaryBtn}>Ver archivo completo</a>
+      </div>
+      <div class={styles.grid}>
+        {
+          pastEditions.map((item) => (
+            <a href="/archivo" class={styles.archiveCard}>
+              <div class={styles.archiveThumb}>
+                <span>{item.year}</span>
+                <span>{item.city}</span>
+              </div>
+              <div class={styles.archiveBody}>
+                <h3 class={styles.cardTitle}>{item.title}</h3>
+                <p>{item.editionTitle}</p>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <FaqSection headingId="home-faq-title" />
+
+    <section class={styles.ctaBanner} aria-labelledby="cta-final-title" data-reveal>
+      <h2 id="cta-final-title" class={styles.sectionTitle} style="margin-bottom: 0;">
+        ¿Quieres ser parte de Hola Chao?
+      </h2>
+      <p>
+        Postula tu proyecto a la próxima edición en Concepción o escríbenos si tienes dudas o
+        propuestas de colaboración.
+      </p>
+      <div class={styles.ctaGroup}>
+        <a href="/postular" class={styles.primaryBtn}>Ir a postular</a>
+        <a href="/contacto" class={styles.secondaryBtn}>Ir a contacto</a>
       </div>
     </section>
   </div>

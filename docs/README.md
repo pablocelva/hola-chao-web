@@ -13,6 +13,7 @@ Esta documentación está organizada siguiendo el framework **[Diátaxis](https:
 - [Arquitectura por Capas y Design System](guides/architecture.md)
 - [Conexión a Servicios Externos](guides/services-setup.md)
 - [Contratos API y Dominio](guides/api-contracts.md)
+- [Guía de Testing, QA y Accesibilidad](guides/testing-qa.md)
 
 ### Propuestas (`/docs/proposals`)
 - [0001 — Diagnóstico, Arquitectura 2027 y Roadmap](proposals/0001-diagnostico-y-roadmap-2027.md)

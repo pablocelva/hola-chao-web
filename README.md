@@ -97,3 +97,4 @@ La documentación del proyecto sigue los principios de **[Diátaxis](https://dia
   - [Guía de Testing, QA y Accesibilidad (Vitest, V8, Playwright, axe-core)](docs/guides/testing-qa.md)
 - **Propuestas y Planes de Mejora (`/docs/proposals`):**
   - [0001 — Diagnóstico, Arquitectura 2027 y Roadmap](docs/proposals/0001-diagnostico-y-roadmap-2027.md)
+  - [0002 — Pauta de Reunión de Definiciones](docs/proposals/0002-pauta-reunion-definiciones.md)

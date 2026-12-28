@@ -17,3 +17,4 @@ Esta documentación está organizada siguiendo el framework **[Diátaxis](https:
 
 ### Propuestas (`/docs/proposals`)
 - [0001 — Diagnóstico, Arquitectura 2027 y Roadmap](proposals/0001-diagnostico-y-roadmap-2027.md)
+- [0002 — Pauta de Reunión de Definiciones](proposals/0002-pauta-reunion-definiciones.md)

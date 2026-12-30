@@ -1,4 +1,8 @@
 export const OFFICIAL_EMAIL = 'contactoholachao@gmail.com';
+export const BASES_PDF_URL =
+  'https://drive.google.com/file/d/1SjNj-7r9171vX2xohKmM8FUgGGCqB8VT/view';
+export const ACTIVE_GOOGLE_FORM_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSdb32blDGHkgJS2m0WkO-3cmmuhajdnDexsVubTnkpD1Fez5A/viewform';
 
 export interface EditionHighlight {
   id: string;

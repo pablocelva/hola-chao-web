@@ -17,7 +17,7 @@ export default function ApplicationForm({ editionId, editionTitle }: Props) {
   const [selectedFiles, setSelectedFiles] = useState<string[]>([]);
 
   function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
-    const files = Array.from(event.target.files ?? []).slice(0, 5);
+    const files = Array.from(event.target.files ?? []).slice(0, 3);
     setSelectedFiles(files.map((f) => f.name));
   }
 
@@ -79,14 +79,20 @@ export default function ApplicationForm({ editionId, editionTitle }: Props) {
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
       <fieldset className={styles.field} style={{ border: 0, padding: 0, margin: 0 }}>
         <legend className={styles.label}>¿Postularás de forma independiente o en equipo? *</legend>
-        <div className={styles.radioGroup}>
-          <label className={styles.radioOption}>
-            <input type="radio" name="participationMode" value="solito" defaultChecked />
-            <span>Solito</span>
+        <div className={styles.segmentedGroup}>
+          <label className={styles.segmentedCard}>
+            <input
+              type="radio"
+              name="participationMode"
+              value="solito"
+              defaultChecked
+              className="sr-only"
+            />
+            <span>Solito (Individual)</span>
           </label>
-          <label className={styles.radioOption}>
-            <input type="radio" name="participationMode" value="colectivo" />
-            <span>Colectivo (máx. 2 artistas por stand)</span>
+          <label className={styles.segmentedCard}>
+            <input type="radio" name="participationMode" value="colectivo" className="sr-only" />
+            <span>Colectivo (máx. 2 artistas)</span>
           </label>
         </div>
       </fieldset>
@@ -94,7 +100,7 @@ export default function ApplicationForm({ editionId, editionTitle }: Props) {
       <div className={styles.row}>
         <div className={styles.field}>
           <label className={styles.label} htmlFor="contactName">
-            Nombre del Postulante *
+            Nombre del postulante *
           </label>
           <input
             id="contactName"
@@ -114,7 +120,7 @@ export default function ApplicationForm({ editionId, editionTitle }: Props) {
 
         <div className={styles.field}>
           <label className={styles.label} htmlFor="brandName">
-            Nombre de tu proyecto o tus proyectos *
+            Nombre de tu(s) proyecto(s) *
           </label>
           <input
             id="brandName"
@@ -194,7 +200,7 @@ export default function ApplicationForm({ editionId, editionTitle }: Props) {
 
         <div className={styles.field}>
           <label className={styles.label} htmlFor="projectLinks">
-            Link de tu o tus proyectos (Instagram, web o portafolio) *
+            Link de tu proyecto (IG / Web) *
           </label>
           <input
             id="projectLinks"
@@ -215,23 +221,38 @@ export default function ApplicationForm({ editionId, editionTitle }: Props) {
       </div>
 
       <div className={styles.field}>
-        <label className={styles.label} htmlFor="workImages">
-          Envíanos 2 a 3 imágenes de tu trabajo (máx. 5 imágenes) *
+        <span className={styles.label}>Imágenes de tu trabajo (2 a 3 archivos) *</span>
+        <label className={styles.dropzone} htmlFor="workImages">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" strokeWidth="2" />
+            <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" />
+            <path
+              d="M21 15l-5-5-6 6-2-2-5 5"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span className={styles.dropzoneTitle}>
+            {selectedFiles.length > 0
+              ? `${selectedFiles.length} imágenes seleccionadas (clic para cambiar)`
+              : 'Haz clic para seleccionar 2 a 3 imágenes de tu trabajo'}
+          </span>
+          <span id="workImages-hint" className={styles.fileHint}>
+            JPG, PNG o WebP · Entre 2 y 3 archivos (recomendado hasta 10 MB c/u)
+          </span>
+          <input
+            id="workImages"
+            name="workImages"
+            type="file"
+            accept="image/*"
+            multiple
+            onChange={handleFileChange}
+            className="sr-only"
+            aria-invalid={Boolean(errors.workImages)}
+            aria-describedby={errors.workImages ? 'workImages-error' : 'workImages-hint'}
+          />
         </label>
-        <input
-          id="workImages"
-          name="workImages"
-          type="file"
-          accept="image/*"
-          multiple
-          onChange={handleFileChange}
-          className={styles.input}
-          aria-invalid={Boolean(errors.workImages)}
-          aria-describedby={errors.workImages ? 'workImages-error' : 'workImages-hint'}
-        />
-        <span id="workImages-hint" className={styles.fileHint}>
-          Formatos de imagen (JPG, PNG, WebP). Recomendado hasta 10 MB por archivo.
-        </span>
         {selectedFiles.length > 0 && (
           <ul className={styles.fileList} aria-label="Archivos seleccionados">
             {selectedFiles.map((name) => (
@@ -248,7 +269,7 @@ export default function ApplicationForm({ editionId, editionTitle }: Props) {
         )}
       </div>
 
-      <div className={styles.field}>
+      <div className={styles.footerBlock}>
         <label className={styles.checkboxOption}>
           <input
             type="checkbox"
@@ -263,23 +284,23 @@ export default function ApplicationForm({ editionId, editionTitle }: Props) {
             {errors.acceptedBases[0]}
           </span>
         )}
+
+        {status === 'success' && (
+          <div role="status" className={`${styles.statusBox} ${styles.statusSuccess}`}>
+            {serverMessage}
+          </div>
+        )}
+
+        {status === 'error' && serverMessage && (
+          <div role="alert" className={`${styles.statusBox} ${styles.statusError}`}>
+            {serverMessage}
+          </div>
+        )}
+
+        <button type="submit" className={styles.submitBtn} disabled={status === 'submitting'}>
+          {status === 'submitting' ? 'Enviando...' : 'Enviar postulación'}
+        </button>
       </div>
-
-      {status === 'success' && (
-        <div role="status" className={`${styles.statusBox} ${styles.statusSuccess}`}>
-          {serverMessage}
-        </div>
-      )}
-
-      {status === 'error' && serverMessage && (
-        <div role="alert" className={`${styles.statusBox} ${styles.statusError}`}>
-          {serverMessage}
-        </div>
-      )}
-
-      <button type="submit" className={styles.submitBtn} disabled={status === 'submitting'}>
-        {status === 'submitting' ? 'Enviando...' : 'Enviar postulación'}
-      </button>
     </form>
   );
 }

@@ -130,8 +130,8 @@
     border: 0;
     margin: 0;
     background-image: radial-gradient(circle, var(--hc-riso-magenta) 4px, transparent 5px);
-    background-size: 1.5rem 0.75rem;
-    background-repeat: repeat-x;
+    background-size: 1.25rem 0.75rem;
+    background-repeat: space;
     background-position: center;
   }
 
@@ -139,9 +139,12 @@
     display: inline-block;
     background-color: var(--hc-riso-lime);
     color: var(--hc-ink);
-    padding: 0.15em 0.55em;
+    padding: 0.25em 0.75em;
     border-radius: var(--hc-radius-pill);
     border: 2px solid var(--hc-border);
+    font-size: var(--hc-text-xs);
+    line-height: 1.25;
+    max-width: 100%;
   }
 }
 

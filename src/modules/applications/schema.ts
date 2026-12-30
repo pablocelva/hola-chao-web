@@ -29,7 +29,7 @@ export const applicationSchema = z.object({
   workImages: z
     .array(z.string().min(1))
     .min(2, 'Adjunta al menos 2 imágenes de tu trabajo')
-    .max(5, 'Puedes adjuntar hasta 5 imágenes'),
+    .max(3, 'Puedes adjuntar hasta 3 imágenes'),
   acceptedBases: z.literal(true, {
     errorMap: () => ({ message: 'Debes aceptar las bases para enviar tu postulación' }),
   }),

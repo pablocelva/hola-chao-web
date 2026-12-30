@@ -2,7 +2,9 @@
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
 import ApplicationForm from '@modules/applications/ApplicationForm';
 import {
+  ACTIVE_GOOGLE_FORM_URL,
   BASES_CONDITIONS,
+  BASES_PDF_URL,
   CURRENT_EDITION,
   OFFICIAL_CATEGORIES,
   OFFICIAL_EMAIL,
@@ -16,70 +18,173 @@ import styles from './postular.module.css';
 >
   <div class={styles.container}>
     <header class={styles.banner} data-reveal="visible">
-      <span class="highlight-pill" style="align-self: flex-start; font-weight: 800;">
-        CONVOCATORIA ABIERTA · {CURRENT_EDITION.datesLabel}
-      </span>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--hc-space-2);">
+        <span class="highlight-pill" style="font-weight: 800;">CONVOCATORIA ABIERTA</span>
+        <span
+          class="highlight-pill"
+          style="font-weight: 800; background-color: var(--hc-paper);"
+        >
+          {CURRENT_EDITION.datesLabel}
+        </span>
+      </div>
       <h1 class={styles.title}>Postula a {CURRENT_EDITION.title}</h1>
-      <p>
-        Bienvenidx a la postulación de nuestra próxima edición en <strong>{CURRENT_EDITION.venue}</strong>
-        ({CURRENT_EDITION.address}), de {CURRENT_EDITION.scheduleLabel}. Revisa las bases antes de
-        enviar tu formulario.
+      <p class={styles.lead}>
+        Edición de dos días en <strong>{CURRENT_EDITION.venue}</strong> ({CURRENT_EDITION.address}),
+        de {CURRENT_EDITION.scheduleLabel}, con selección de DJs, bandas y actividades. Revisa el
+        recorrido de bases antes de postular.
       </p>
+      <div class={styles.ctaGroup}>
+        <a
+          href={ACTIVE_GOOGLE_FORM_URL}
+          target="_blank"
+          rel="noreferrer"
+          class={styles.primaryBtn}
+        >
+          <span>Postular en Google Forms</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M7 17L17 7M17 7H9M17 7v8"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+        <a href={BASES_PDF_URL} target="_blank" rel="noreferrer" class={styles.secondaryBtn}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>Descargar Bases (PDF)</span>
+        </a>
+      </div>
     </header>
 
-    <section class={styles.basesCard} aria-labelledby="bases-title" data-reveal>
-      <h2 id="bases-title" class={styles.title}>Bases Oficiales</h2>
-
-      <div class={styles.grid}>
-        <div>
-          <h3>¿Quiénes pueden postular?</h3>
-          <ul class={styles.list}>
-            {
-              OFFICIAL_CATEGORIES.map((cat) => (
-                <li>
-                  <strong>{cat.name}:</strong> {cat.detail}
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: var(--hc-space-3);">
-          <h3>Valores y Condiciones</h3>
-          <p>
-            <strong>Stand:</strong> {BASES_CONDITIONS.standPriceTotal}. {BASES_CONDITIONS.maxArtistsPerStand}.
-          </p>
-          <p>
-            <strong>Reserva de cupo:</strong> {BASES_CONDITIONS.standDeposit}.
-          </p>
-          <p>
-            <strong>Ubicación y horario:</strong> {CURRENT_EDITION.venue} ({CURRENT_EDITION.address}) ·{' '}
-            {CURRENT_EDITION.scheduleLabel} ({CURRENT_EDITION.setupLabel}).
-          </p>
-          <ul class={styles.list}>
-            {BASES_CONDITIONS.includes.map((item) => <li>{item}</li>)}
-          </ul>
-        </div>
+    <section class={styles.stepSection} aria-labelledby="step-1-title" data-reveal>
+      <div class={styles.stepHeader}>
+        <span class={styles.stepNum} aria-hidden="true">01</span>
+        <h2 id="step-1-title" class={styles.title}>¿Quiénes pueden postular?</h2>
       </div>
-
-      <hr class="dotted-divider" />
-
-      <div class={styles.noticeBox}>
-        <p>{BASES_CONDITIONS.prohibitedNote}</p>
-        <p style="margin-top: var(--hc-space-2);">{BASES_CONDITIONS.safeSpaceNote}</p>
-        <p style="margin-top: var(--hc-space-2);">
-          ¿Dudas? Escríbenos a{' '}
-          <a href={`mailto:${OFFICIAL_EMAIL}`}><strong>{OFFICIAL_EMAIL}</strong></a>.
-        </p>
+      <div class={styles.catGrid}>
+        {
+          OFFICIAL_CATEGORIES.map((cat) => (
+            <article class={styles.catCard}>
+              <h3 class={styles.catTitle}>{cat.name}</h3>
+              <p style="font-size: var(--hc-text-sm);">{cat.detail}</p>
+            </article>
+          ))
+        }
+      </div>
+      <div class={styles.alertStrip} role="note">
+        <strong>Importante:</strong> {BASES_CONDITIONS.prohibitedNote}
       </div>
     </section>
 
     <hr class="dotted-divider" />
 
-    <section aria-labelledby="form-title" data-reveal>
-      <h2 id="form-title" class={styles.title} style="margin-bottom: var(--hc-space-4);">
-        Formulario de Postulación
-      </h2>
+    <section class={styles.stepSection} aria-labelledby="step-2-title" data-reveal>
+      <div class={styles.stepHeader}>
+        <span class={styles.stepNum} aria-hidden="true">02</span>
+        <h2 id="step-2-title" class={styles.title}>Valores, Stand y Ubicación</h2>
+      </div>
+      <div class={styles.twoCol}>
+        <article class={styles.panelLime}>
+          <h3>Stand y Qué Incluye</h3>
+          <p>
+            <strong>Valor total:</strong> {BASES_CONDITIONS.standPriceTotal}.
+          </p>
+          <p>{BASES_CONDITIONS.maxArtistsPerStand}.</p>
+          <ul class={styles.list}>
+            {BASES_CONDITIONS.includes.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+
+        <article class={styles.panelPaper}>
+          <h3>Cuándo y Dónde</h3>
+          <p>
+            <strong>Lugar:</strong> {CURRENT_EDITION.venue} ({CURRENT_EDITION.address}).
+          </p>
+          <p>
+            <strong>Fechas:</strong> {CURRENT_EDITION.datesLabel}.
+          </p>
+          <p>
+            <strong>Horario al público:</strong> {CURRENT_EDITION.scheduleLabel}.
+          </p>
+          <p>
+            <strong>Montaje expositores:</strong> {CURRENT_EDITION.setupLabel}.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <hr class="dotted-divider" />
+
+    <section class={styles.stepSection} aria-labelledby="step-3-title" data-reveal>
+      <div class={styles.stepHeader}>
+        <span class={styles.stepNum} aria-hidden="true">03</span>
+        <h2 id="step-3-title" class={styles.title}>Proceso y Espacio Seguro</h2>
+      </div>
+      <div class={styles.processGrid}>
+        <article class={styles.processCard}>
+          <strong>1. Envía tu postulación</strong>
+          <p>Completa tus datos, link de proyecto y 2 a 3 imágenes de tu trabajo.</p>
+        </article>
+        <article class={styles.processCard}>
+          <strong>2. Selección y aviso</strong>
+          <p>Notificamos a lxs seleccionadxs por correo durante los días posteriores.</p>
+        </article>
+        <article class={styles.processCard}>
+          <strong>3. Reserva y difusión</strong>
+          <p>Abono del 50% ($40.000) para asegurar cupo y entrar a la parrilla oficial.</p>
+        </article>
+      </div>
+      <div class={styles.twoCol}>
+        <article class={styles.panelPink}>
+          <h3>Espacio seguro y familiar</h3>
+          <p style="font-size: var(--hc-text-sm);">{BASES_CONDITIONS.safeSpaceNote}</p>
+        </article>
+
+        <aside class={styles.doubtCard} aria-label="Consultas por correo">
+          <h3>¿Tienes dudas?</h3>
+          <p style="font-size: var(--hc-text-sm);">
+            Si tienes más dudas o comentarios, escríbenos directamente :D
+          </p>
+          <a href={`mailto:${OFFICIAL_EMAIL}`} class={styles.emailPill}>
+            {OFFICIAL_EMAIL}
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <hr class="dotted-divider" />
+
+    <section class={styles.stepSection} aria-labelledby="form-title" data-reveal>
+      <div class={styles.externalNotice} role="note">
+        <div style="max-width: 36rem;">
+          <strong>Formulario oficial activo hoy en Google Forms</strong>
+          <p style="font-size: var(--hc-text-sm); margin-top: var(--hc-space-1);">
+            Mientras habilitamos el envío directo desde este sitio, las postulaciones reales para el
+            13 y 14 de Febrero se reciben en el formulario oficial. Abajo puedes ver la vista previa
+            del formulario integrado.
+          </p>
+        </div>
+        <a
+          href={ACTIVE_GOOGLE_FORM_URL}
+          target="_blank"
+          rel="noreferrer"
+          class={styles.primaryBtn}
+        >
+          Ir al Google Form oficial →
+        </a>
+      </div>
+
+      <h2 id="form-title" class={styles.title}>Formulario de Postulación (Vista previa web)</h2>
       <ApplicationForm
         client:load
         editionId={CURRENT_EDITION.id}

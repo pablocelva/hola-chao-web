@@ -8,7 +8,7 @@
 }
 
 .banner {
-  background-color: var(--hc-riso-magenta);
+  background: linear-gradient(135deg, var(--hc-pink-pastel) 0%, #c8f29b 100%);
   border: var(--hc-border-width) solid var(--hc-border);
   border-radius: var(--hc-radius-md);
   padding: var(--hc-space-8) var(--hc-space-6);
@@ -42,6 +42,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--hc-space-2);
+  width: 100%;
   padding: var(--hc-space-3) var(--hc-space-6);
   border: var(--hc-border-width) solid var(--hc-border);
   border-radius: var(--hc-radius-pill);
@@ -50,6 +51,14 @@
   text-transform: uppercase;
   text-decoration: none;
   line-height: 1.1;
+  text-align: center;
+}
+
+@media (min-width: 36rem) {
+  .primaryBtn,
+  .secondaryBtn {
+    width: auto;
+  }
 }
 
 .primaryBtn {

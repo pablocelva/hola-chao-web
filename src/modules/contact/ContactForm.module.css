@@ -48,7 +48,8 @@
 }
 
 .submitBtn {
-  align-self: flex-start;
+  width: 100%;
+  align-self: center;
   background-color: var(--hc-ink);
   color: var(--hc-paper);
   border: var(--hc-border-width) solid var(--hc-border);
@@ -57,6 +58,12 @@
   font-weight: 700;
   text-transform: uppercase;
   cursor: pointer;
+}
+
+@media (min-width: 36rem) {
+  .submitBtn {
+    width: auto;
+  }
 }
 
 .statusBox {

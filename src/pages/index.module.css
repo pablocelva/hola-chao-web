@@ -63,7 +63,8 @@
 .ctaGroup {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--hc-space-4);
+  gap: var(--hc-space-3);
+  width: 100%;
 }
 
 .primaryBtn,
@@ -71,6 +72,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
   padding: var(--hc-space-3) var(--hc-space-6);
   border: var(--hc-border-width) solid var(--hc-border);
   border-radius: var(--hc-radius-pill);
@@ -78,6 +80,18 @@
   text-transform: uppercase;
   text-decoration: none;
   font-size: var(--hc-text-sm);
+  text-align: center;
+}
+
+@media (min-width: 36rem) {
+  .ctaGroup {
+    width: auto;
+  }
+
+  .primaryBtn,
+  .secondaryBtn {
+    width: auto;
+  }
 }
 
 .primaryBtn {

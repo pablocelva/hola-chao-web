@@ -147,6 +147,7 @@
 }
 
 .submitBtn {
+  width: 100%;
   background-color: var(--hc-ink);
   color: var(--hc-paper);
   border: var(--hc-border-width) solid var(--hc-border);
@@ -155,6 +156,12 @@
   font-weight: 700;
   text-transform: uppercase;
   font-size: var(--hc-text-sm);
+}
+
+@media (min-width: 36rem) {
+  .submitBtn {
+    width: auto;
+  }
 }
 
 .submitBtn:disabled {

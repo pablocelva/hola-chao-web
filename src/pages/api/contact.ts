@@ -28,13 +28,14 @@ export const POST: APIRoute = async ({ request }) => {
 
   const { name, email, topic, message } = parsed.data;
   const resendApiKey = import.meta.env.RESEND_API_KEY;
-  const fromEmail = import.meta.env.RESEND_FROM_EMAIL ?? 'Feria Hola Chao <hola@feriaholachao.cl>';
+  const fromEmail =
+    import.meta.env.RESEND_FROM_EMAIL ?? 'Feria Hola Chao <contactoholachao@gmail.com>';
 
   if (resendApiKey) {
     const resend = new Resend(resendApiKey);
     await resend.emails.send({
       from: fromEmail,
-      to: 'hola@feriaholachao.cl',
+      to: 'contactoholachao@gmail.com',
       replyTo: email,
       subject: `[Contacto · ${topic}] ${name}`,
       text: `Nombre: ${name}\nCorreo: ${email}\nMotivo: ${topic}\n\nMensaje:\n${message}`,

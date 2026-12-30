@@ -20,7 +20,7 @@ export const POST: APIRoute = async ({ request }) => {
   if (!parsed.success) {
     return new Response(
       JSON.stringify({
-        message: 'Datos de postulación inválidos.',
+        message: 'Revisa los campos obligatorios de tu postulación.',
         errors: parsed.error.flatten().fieldErrors,
       }),
       { status: 400, headers: { 'Content-Type': 'application/json' } },
@@ -35,14 +35,18 @@ export const POST: APIRoute = async ({ request }) => {
     const supabase = createClient(supabaseUrl, supabaseKey);
     const { error } = await supabase.from('applications').insert({
       edition_id: data.editionId,
+      participation_mode: data.participationMode,
       brand_name: data.brandName,
       contact_name: data.contactName,
       email: data.email,
-      city: data.city,
+      phone: data.phone,
+      city: 'Santiago',
       category: data.category,
-      instagram_handle: data.instagramHandle,
-      portfolio_url: data.portfolioUrl || null,
-      description: data.description,
+      instagram_handle: data.projectLinks,
+      project_links: data.projectLinks,
+      work_images: data.workImages,
+      description: `${data.participationMode} · ${data.projectLinks}`,
+      accepted_bases: data.acceptedBases,
     });
 
     if (error) {
@@ -54,7 +58,8 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   const resendApiKey = import.meta.env.RESEND_API_KEY;
-  const fromEmail = import.meta.env.RESEND_FROM_EMAIL ?? 'Feria Hola Chao <hola@feriaholachao.cl>';
+  const fromEmail =
+    import.meta.env.RESEND_FROM_EMAIL ?? 'Feria Hola Chao <contactoholachao@gmail.com>';
 
   if (resendApiKey) {
     const resend = new Resend(resendApiKey);
@@ -62,7 +67,7 @@ export const POST: APIRoute = async ({ request }) => {
       from: fromEmail,
       to: data.email,
       subject: `Recibimos tu postulación — Feria Hola Chao (${data.brandName})`,
-      text: `Hola ${data.contactName},\n\nRecibimos la postulación de ${data.brandName} para Feria Hola Chao. Nuestro equipo revisará tu proyecto y te contactaremos pronto.\n\nUn abrazo,\nEquipo Feria Hola Chao`,
+      text: `Hola ${data.contactName},\n\nRecibimos la postulación de ${data.brandName} para Feria Hola Chao (13 y 14 de Febrero 2027 en Espacio Veta). Nuestro equipo revisará tu trabajo y te contactaremos durante los próximos días.\n\nUn abrazo,\nEquipo Feria Hola Chao`,
     });
   }
 

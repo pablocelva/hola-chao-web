@@ -1,30 +1,90 @@
 ---
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
 import ApplicationForm from '@modules/applications/ApplicationForm';
-import { CURRENT_EDITION } from '@modules/editions/data';
+import {
+  BASES_CONDITIONS,
+  CURRENT_EDITION,
+  OFFICIAL_CATEGORIES,
+  OFFICIAL_EMAIL,
+} from '@modules/editions/data';
+import styles from './postular.module.css';
 ---
 
 <BaseLayout
-  title="Postular — Feria Hola Chao"
-  description="Postula tu proyecto de dibujo, diseño, manufactura o música a la próxima edición de Feria Hola Chao."
+  title="Postular y Bases — Feria Hola Chao 13 y 14 de Febrero"
+  description="Revisa las bases oficiales y postula a Feria Hola Chao 13 y 14 de Febrero 2027 en Espacio Veta, Santiago."
 >
-  <div
-    style="max-width: 52rem; margin-inline: auto; padding: var(--hc-space-8) var(--hc-space-4) var(--hc-space-16); display: flex; flex-direction: column; gap: var(--hc-space-6);"
-  >
-    <header style="display: flex; flex-direction: column; gap: var(--hc-space-3);">
-      <h1 style="font-size: var(--hc-text-xl); text-transform: uppercase;">
-        Postula a {CURRENT_EDITION.title}
-      </h1>
+  <div class={styles.container}>
+    <header class={styles.banner} data-reveal="visible">
+      <span class="highlight-pill" style="align-self: flex-start; font-weight: 800;">
+        CONVOCATORIA ABIERTA · {CURRENT_EDITION.datesLabel}
+      </span>
+      <h1 class={styles.title}>Postula a {CURRENT_EDITION.title}</h1>
       <p>
-        Completa el formulario con los datos de tu proyecto. Te enviaremos un correo de confirmación
-        al recibir tu postulación.
+        Bienvenidx a la postulación de nuestra próxima edición en <strong>{CURRENT_EDITION.venue}</strong>
+        ({CURRENT_EDITION.address}), de {CURRENT_EDITION.scheduleLabel}. Revisa las bases antes de
+        enviar tu formulario.
       </p>
     </header>
 
-    <ApplicationForm
-      client:load
-      editionId={CURRENT_EDITION.id}
-      editionTitle={CURRENT_EDITION.title}
-    />
+    <section class={styles.basesCard} aria-labelledby="bases-title" data-reveal>
+      <h2 id="bases-title" class={styles.title}>Bases Oficiales</h2>
+
+      <div class={styles.grid}>
+        <div>
+          <h3>¿Quiénes pueden postular?</h3>
+          <ul class={styles.list}>
+            {
+              OFFICIAL_CATEGORIES.map((cat) => (
+                <li>
+                  <strong>{cat.name}:</strong> {cat.detail}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--hc-space-3);">
+          <h3>Valores y Condiciones</h3>
+          <p>
+            <strong>Stand:</strong> {BASES_CONDITIONS.standPriceTotal}. {BASES_CONDITIONS.maxArtistsPerStand}.
+          </p>
+          <p>
+            <strong>Reserva de cupo:</strong> {BASES_CONDITIONS.standDeposit}.
+          </p>
+          <p>
+            <strong>Ubicación y horario:</strong> {CURRENT_EDITION.venue} ({CURRENT_EDITION.address}) ·{' '}
+            {CURRENT_EDITION.scheduleLabel} ({CURRENT_EDITION.setupLabel}).
+          </p>
+          <ul class={styles.list}>
+            {BASES_CONDITIONS.includes.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <hr class="dotted-divider" />
+
+      <div class={styles.noticeBox}>
+        <p>{BASES_CONDITIONS.prohibitedNote}</p>
+        <p style="margin-top: var(--hc-space-2);">{BASES_CONDITIONS.safeSpaceNote}</p>
+        <p style="margin-top: var(--hc-space-2);">
+          ¿Dudas? Escríbenos a{' '}
+          <a href={`mailto:${OFFICIAL_EMAIL}`}><strong>{OFFICIAL_EMAIL}</strong></a>.
+        </p>
+      </div>
+    </section>
+
+    <hr class="dotted-divider" />
+
+    <section aria-labelledby="form-title" data-reveal>
+      <h2 id="form-title" class={styles.title} style="margin-bottom: var(--hc-space-4);">
+        Formulario de Postulación
+      </h2>
+      <ApplicationForm
+        client:load
+        editionId={CURRENT_EDITION.id}
+        editionTitle={CURRENT_EDITION.title}
+      />
+    </section>
   </div>
 </BaseLayout>

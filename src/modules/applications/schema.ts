@@ -2,28 +2,37 @@ import { z } from 'zod';
 
 export const applicationSchema = z.object({
   editionId: z.string().uuid('El ID de edición debe ser un UUID válido'),
+  participationMode: z.enum(['solito', 'colectivo'], {
+    errorMap: () => ({ message: 'Indica si postulas solito o en colectivo' }),
+  }),
+  contactName: z
+    .string()
+    .trim()
+    .min(2, 'Ingresa el nombre del postulante')
+    .max(80, 'Máximo 80 caracteres'),
   brandName: z
     .string()
     .trim()
-    .min(2, 'El nombre de marca o proyecto debe tener al menos 2 caracteres')
-    .max(80, 'El nombre no puede superar los 80 caracteres'),
-  contactName: z.string().trim().min(2, 'Ingresa tu nombre de contacto').max(80),
+    .min(2, 'Ingresa el nombre de tu proyecto o proyectos')
+    .max(120, 'Máximo 120 caracteres'),
   email: z.string().trim().email('Ingresa un correo electrónico válido'),
-  city: z.enum(['Concepción', 'Santiago', 'Otra'], {
-    errorMap: () => ({ message: 'Selecciona una ciudad válida' }),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^[+\d\s()-]{8,20}$/, 'Ingresa un número de teléfono válido (ej. +56 9 1234 5678)'),
+  category: z.enum(['ilustracion', 'publicaciones', 'papeleria', 'vestuario', 'objetos', 'musica']),
+  projectLinks: z
+    .string()
+    .trim()
+    .min(4, 'Ingresa el link de tu o tus proyectos (Instagram, web o portafolio)')
+    .max(300, 'Máximo 300 caracteres'),
+  workImages: z
+    .array(z.string().min(1))
+    .min(2, 'Adjunta al menos 2 imágenes de tu trabajo')
+    .max(5, 'Puedes adjuntar hasta 5 imágenes'),
+  acceptedBases: z.literal(true, {
+    errorMap: () => ({ message: 'Debes aceptar las bases para enviar tu postulación' }),
   }),
-  category: z.enum(['ilustracion', 'diseno', 'manufactura', 'editorial', 'musica', 'otro']),
-  instagramHandle: z
-    .string()
-    .trim()
-    .regex(/^@?[a-zA-Z0-9._]{1,30}$/, 'Ingresa un usuario de Instagram válido')
-    .transform((val) => (val.startsWith('@') ? val : `@${val}`)),
-  portfolioUrl: z.string().trim().url('Ingresa una URL válida').optional().or(z.literal('')),
-  description: z
-    .string()
-    .trim()
-    .min(20, 'Cuéntanos un poco más sobre tu proyecto (mínimo 20 caracteres)')
-    .max(600, 'Máximo 600 caracteres'),
 });
 
 export type ApplicationInput = z.input<typeof applicationSchema>;

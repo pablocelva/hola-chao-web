@@ -1,15 +1,105 @@
 ---
+import { OFFICIAL_EMAIL } from '@modules/editions/data';
 import styles from './SiteFooter.module.css';
 ---
 
 <footer class={styles.footer}>
   <div class={styles.inner}>
-    <p>Feria Hola Chao © 2009–2027 · Dibujo, Diseño y Manufactura · Concepción & Santiago, Chile.</p>
-    <ul class={styles.links}>
-      <li><a href="/archivo">Archivo</a></li>
-      <li><a href="/info">Sobre la feria</a></li>
-      <li><a href="/postular">Postular</a></li>
-      <li><a href="/contacto">Contacto</a></li>
-    </ul>
+    <div class={styles.grid}>
+      <div class={styles.brandCol}>
+        <a href="/" class={styles.brand}>
+          <span class={styles.dot} aria-hidden="true"></span>
+          Feria Hola Chao
+        </a>
+        <p class={styles.tagline}>
+          Dibujo, diseño independiente, manufactura local y música en vivo desde 2009 en Concepción
+          y Santiago.
+        </p>
+      </div>
+
+      <div class={styles.col}>
+        <h2 class={styles.colTitle}>Explorar</h2>
+        <ul class={styles.links}>
+          <li><a href="/">Inicio</a></li>
+          <li><a href="/postular">Postular</a></li>
+          <li><a href="/info">Info</a></li>
+          <li><a href="/archivo">Archivo</a></li>
+          <li><a href="/contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class={styles.col}>
+        <h2 class={styles.colTitle}>Contacto</h2>
+        <div class={styles.socialRow}>
+          <a
+            href="https://instagram.com/feriaholachao"
+            target="_blank"
+            rel="noreferrer"
+            class={styles.iconBtn}
+            aria-label="Instagram de Feria Hola Chao"
+            title="Instagram"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect
+                x="3"
+                y="3"
+                width="18"
+                height="18"
+                rx="5"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+            </svg>
+          </a>
+
+          <a
+            href="https://facebook.com/feriaholachao"
+            target="_blank"
+            rel="noreferrer"
+            class={styles.iconBtn}
+            aria-label="Facebook de Feria Hola Chao"
+            title="Facebook"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2V3Z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+
+          <a
+            href={`mailto:${OFFICIAL_EMAIL}`}
+            class={styles.iconBtn}
+            aria-label="Enviar correo a Feria Hola Chao"
+            title={OFFICIAL_EMAIL}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect
+                x="3"
+                y="5"
+                width="18"
+                height="14"
+                rx="2"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="dotted-divider" />
+
+    <div class={styles.bottomBar}>
+      <p>Feria Hola Chao © 2009–2027 · Concepción & Santiago, Chile.</p>
+      <p>Espacio seguro, independiente y familiar.</p>
+    </div>
   </div>
 </footer>

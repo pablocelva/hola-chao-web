@@ -1,0 +1,27 @@
+---
+import { IMMEDIATE_EDITION } from '@modules/editions/data';
+import styles from './AnnouncementBar.module.css';
+
+const message = `Este fin de semana (${IMMEDIATE_EDITION.datesLabel}) · ${IMMEDIATE_EDITION.venue} (${IMMEDIATE_EDITION.address}) · ${IMMEDIATE_EDITION.scheduleLabel} · ${IMMEDIATE_EDITION.entryLabel}`;
+---
+
+<div class={styles.bar} role="region" aria-label="Aviso de edición en curso">
+  <div class={styles.track}>
+    <span class={styles.item}>
+      <span class={styles.dot} aria-hidden="true"></span>
+      <span>{message}</span>
+    </span>
+    <span class={styles.item} aria-hidden="true">
+      <span class={styles.dot}></span>
+      <span>{message}</span>
+    </span>
+    <span class={styles.item} aria-hidden="true">
+      <span class={styles.dot}></span>
+      <span>{message}</span>
+    </span>
+    <span class={styles.item} aria-hidden="true">
+      <span class={styles.dot}></span>
+      <span>{message}</span>
+    </span>
+  </div>
+</div>

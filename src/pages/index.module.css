@@ -11,10 +11,19 @@
   background: linear-gradient(135deg, var(--hc-pink-pastel) 0%, var(--hc-cyan-pastel) 100%);
   border: var(--hc-border-width) solid var(--hc-border);
   border-radius: var(--hc-radius-md);
-  padding: var(--hc-space-12) var(--hc-space-6);
+  padding: var(--hc-space-6) var(--hc-space-4);
   display: flex;
   flex-direction: column;
-  gap: var(--hc-space-6);
+  gap: var(--hc-space-4);
+  min-width: 0;
+  overflow: hidden;
+}
+
+@media (min-width: 40rem) {
+  .hero {
+    padding: var(--hc-space-12) var(--hc-space-6);
+    gap: var(--hc-space-6);
+  }
 }
 
 .metaRow {
@@ -31,16 +40,24 @@
   font-size: var(--hc-text-xs);
   font-weight: 700;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .title {
   font-size: var(--hc-text-hero);
   text-transform: uppercase;
+  text-wrap: balance;
+  max-width: 18ch;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .subtitle {
   font-size: var(--hc-text-lg);
   max-width: 52ch;
+  text-wrap: pretty;
 }
 
 .ctaGroup {
@@ -81,7 +98,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: var(--hc-space-6);
 }
 

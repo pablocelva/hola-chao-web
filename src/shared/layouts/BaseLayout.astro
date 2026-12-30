@@ -4,6 +4,7 @@ import '@shared/styles/tokens.css';
 import '@shared/styles/global.css';
 import SiteHeader from '@shared/ui/SiteHeader.astro';
 import SiteFooter from '@shared/ui/SiteFooter.astro';
+import AnnouncementBar from '@shared/ui/AnnouncementBar.astro';
 
 interface Props {
   title: string;
@@ -22,11 +23,18 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap"
+      rel="stylesheet"
+    />
     <title>{title}</title>
     <ClientRouter />
   </head>
   <body style="display: flex; flex-direction: column; min-height: 100dvh;">
     <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+    <AnnouncementBar />
     <SiteHeader />
     <main id="contenido-principal" style="flex: 1;">
       <slot />

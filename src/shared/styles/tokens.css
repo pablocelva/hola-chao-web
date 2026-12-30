@@ -10,6 +10,8 @@
   --hc-pink-soft: #fce7f3;
   --hc-cyan-pastel: #7dd3fc;
   --hc-cyan-tie: #67e8f9;
+  --hc-riso-magenta: #f582ff;
+  --hc-riso-lime: #9ee359;
   --hc-paper: #fdfbf7;
   --hc-surface: #ffffff;
 
@@ -24,17 +26,17 @@
   --hc-success: #15803d;
 
   /* Tipografía */
-  --hc-font-display: 'Space Grotesk', 'Arial Black', system-ui, -apple-system, sans-serif;
-  --hc-font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --hc-font-display: 'Arial Black', 'Impact', system-ui, -apple-system, sans-serif;
+  --hc-font-body: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --hc-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Escala tipográfica fluida */
   --hc-text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
   --hc-text-sm: clamp(0.875rem, 0.82rem + 0.25vw, 1rem);
   --hc-text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
-  --hc-text-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --hc-text-xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
-  --hc-text-hero: clamp(2.5rem, 1.8rem + 3.5vw, 5rem);
+  --hc-text-lg: clamp(1.15rem, 1.05rem + 0.5vw, 1.45rem);
+  --hc-text-xl: clamp(1.5rem, 1.25rem + 1.2vw, 2.35rem);
+  --hc-text-hero: clamp(1.75rem, 1.15rem + 3.2vw, 4.5rem);
 
   /* Espaciado */
   --hc-space-1: 0.25rem;

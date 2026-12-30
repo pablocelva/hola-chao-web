@@ -1,4 +1,5 @@
-import { useState, type SyntheticEvent } from 'react';
+import { useState, type ChangeEvent, type SyntheticEvent } from 'react';
+import { OFFICIAL_CATEGORIES } from '@modules/editions/data';
 import { applicationSchema } from './schema';
 import styles from './ApplicationForm.module.css';
 
@@ -13,6 +14,12 @@ export default function ApplicationForm({ editionId, editionTitle }: Props) {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [serverMessage, setServerMessage] = useState('');
+  const [selectedFiles, setSelectedFiles] = useState<string[]>([]);
+
+  function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(event.target.files ?? []).slice(0, 5);
+    setSelectedFiles(files.map((f) => f.name));
+  }
 
   async function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -22,14 +29,15 @@ export default function ApplicationForm({ editionId, editionTitle }: Props) {
     const formData = new FormData(event.currentTarget);
     const payload = {
       editionId,
-      brandName: String(formData.get('brandName') ?? ''),
+      participationMode: String(formData.get('participationMode') ?? 'solito'),
       contactName: String(formData.get('contactName') ?? ''),
+      brandName: String(formData.get('brandName') ?? ''),
       email: String(formData.get('email') ?? ''),
-      city: String(formData.get('city') ?? 'Concepción'),
+      phone: String(formData.get('phone') ?? ''),
       category: String(formData.get('category') ?? 'ilustracion'),
-      instagramHandle: String(formData.get('instagramHandle') ?? ''),
-      portfolioUrl: String(formData.get('portfolioUrl') ?? ''),
-      description: String(formData.get('description') ?? ''),
+      projectLinks: String(formData.get('projectLinks') ?? ''),
+      workImages: selectedFiles,
+      acceptedBases: formData.get('acceptedBases') === 'on',
     };
 
     const parsed = applicationSchema.safeParse(payload);
@@ -59,6 +67,7 @@ export default function ApplicationForm({ editionId, editionTitle }: Props) {
       setServerMessage(
         body.message ?? `¡Postulación recibida para ${editionTitle}! Revisa tu correo.`,
       );
+      setSelectedFiles([]);
       event.currentTarget.reset();
     } catch {
       setStatus('error');
@@ -68,30 +77,24 @@ export default function ApplicationForm({ editionId, editionTitle }: Props) {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
+      <fieldset className={styles.field} style={{ border: 0, padding: 0, margin: 0 }}>
+        <legend className={styles.label}>¿Postularás de forma independiente o en equipo? *</legend>
+        <div className={styles.radioGroup}>
+          <label className={styles.radioOption}>
+            <input type="radio" name="participationMode" value="solito" defaultChecked />
+            <span>Solito</span>
+          </label>
+          <label className={styles.radioOption}>
+            <input type="radio" name="participationMode" value="colectivo" />
+            <span>Colectivo (máx. 2 artistas por stand)</span>
+          </label>
+        </div>
+      </fieldset>
+
       <div className={styles.row}>
         <div className={styles.field}>
-          <label className={styles.label} htmlFor="brandName">
-            Nombre de marca o proyecto *
-          </label>
-          <input
-            id="brandName"
-            name="brandName"
-            type="text"
-            required
-            className={styles.input}
-            aria-invalid={Boolean(errors.brandName)}
-            aria-describedby={errors.brandName ? 'brandName-error' : undefined}
-          />
-          {errors.brandName?.[0] && (
-            <span id="brandName-error" className={styles.errorText}>
-              {errors.brandName[0]}
-            </span>
-          )}
-        </div>
-
-        <div className={styles.field}>
           <label className={styles.label} htmlFor="contactName">
-            Nombre de contacto *
+            Nombre del Postulante *
           </label>
           <input
             id="contactName"
@@ -105,6 +108,26 @@ export default function ApplicationForm({ editionId, editionTitle }: Props) {
           {errors.contactName?.[0] && (
             <span id="contactName-error" className={styles.errorText}>
               {errors.contactName[0]}
+            </span>
+          )}
+        </div>
+
+        <div className={styles.field}>
+          <label className={styles.label} htmlFor="brandName">
+            Nombre de tu proyecto o tus proyectos *
+          </label>
+          <input
+            id="brandName"
+            name="brandName"
+            type="text"
+            required
+            className={styles.input}
+            aria-invalid={Boolean(errors.brandName)}
+            aria-describedby={errors.brandName ? 'brandName-error' : undefined}
+          />
+          {errors.brandName?.[0] && (
+            <span id="brandName-error" className={styles.errorText}>
+              {errors.brandName[0]}
             </span>
           )}
         </div>
@@ -133,22 +156,23 @@ export default function ApplicationForm({ editionId, editionTitle }: Props) {
         </div>
 
         <div className={styles.field}>
-          <label className={styles.label} htmlFor="instagramHandle">
-            Instagram *
+          <label className={styles.label} htmlFor="phone">
+            Número de teléfono *
           </label>
           <input
-            id="instagramHandle"
-            name="instagramHandle"
-            type="text"
-            placeholder="@tumarca"
+            id="phone"
+            name="phone"
+            type="tel"
+            placeholder="+56 9 1234 5678"
             required
+            autoComplete="tel"
             className={styles.input}
-            aria-invalid={Boolean(errors.instagramHandle)}
-            aria-describedby={errors.instagramHandle ? 'instagramHandle-error' : undefined}
+            aria-invalid={Boolean(errors.phone)}
+            aria-describedby={errors.phone ? 'phone-error' : undefined}
           />
-          {errors.instagramHandle?.[0] && (
-            <span id="instagramHandle-error" className={styles.errorText}>
-              {errors.instagramHandle[0]}
+          {errors.phone?.[0] && (
+            <span id="phone-error" className={styles.errorText}>
+              {errors.phone[0]}
             </span>
           )}
         </div>
@@ -156,66 +180,87 @@ export default function ApplicationForm({ editionId, editionTitle }: Props) {
 
       <div className={styles.row}>
         <div className={styles.field}>
-          <label className={styles.label} htmlFor="city">
-            Ciudad *
+          <label className={styles.label} htmlFor="category">
+            Categoría oficial *
           </label>
-          <select id="city" name="city" className={styles.select} defaultValue="Concepción">
-            <option value="Concepción">Concepción</option>
-            <option value="Santiago">Santiago</option>
-            <option value="Otra">Otra ciudad</option>
+          <select id="category" name="category" className={styles.select} defaultValue="ilustracion">
+            {OFFICIAL_CATEGORIES.map((cat) => (
+              <option key={cat.value} value={cat.value}>
+                {cat.name}
+              </option>
+            ))}
           </select>
         </div>
 
         <div className={styles.field}>
-          <label className={styles.label} htmlFor="category">
-            Categoría *
+          <label className={styles.label} htmlFor="projectLinks">
+            Link de tu o tus proyectos (Instagram, web o portafolio) *
           </label>
-          <select id="category" name="category" className={styles.select} defaultValue="ilustracion">
-            <option value="ilustracion">Dibujo / Ilustración</option>
-            <option value="diseno">Diseño</option>
-            <option value="manufactura">Manufactura / Oficio</option>
-            <option value="editorial">Editorial / Fanzine</option>
-            <option value="musica">Música</option>
-            <option value="otro">Otro</option>
-          </select>
+          <input
+            id="projectLinks"
+            name="projectLinks"
+            type="text"
+            placeholder="https://instagram.com/tuproyecto"
+            required
+            className={styles.input}
+            aria-invalid={Boolean(errors.projectLinks)}
+            aria-describedby={errors.projectLinks ? 'projectLinks-error' : undefined}
+          />
+          {errors.projectLinks?.[0] && (
+            <span id="projectLinks-error" className={styles.errorText}>
+              {errors.projectLinks[0]}
+            </span>
+          )}
         </div>
       </div>
 
       <div className={styles.field}>
-        <label className={styles.label} htmlFor="portfolioUrl">
-          Portafolio o web (opcional)
+        <label className={styles.label} htmlFor="workImages">
+          Envíanos 2 a 3 imágenes de tu trabajo (máx. 5 imágenes) *
         </label>
         <input
-          id="portfolioUrl"
-          name="portfolioUrl"
-          type="url"
-          placeholder="https://..."
+          id="workImages"
+          name="workImages"
+          type="file"
+          accept="image/*"
+          multiple
+          onChange={handleFileChange}
           className={styles.input}
-          aria-invalid={Boolean(errors.portfolioUrl)}
-          aria-describedby={errors.portfolioUrl ? 'portfolioUrl-error' : undefined}
+          aria-invalid={Boolean(errors.workImages)}
+          aria-describedby={errors.workImages ? 'workImages-error' : 'workImages-hint'}
         />
-        {errors.portfolioUrl?.[0] && (
-          <span id="portfolioUrl-error" className={styles.errorText}>
-            {errors.portfolioUrl[0]}
+        <span id="workImages-hint" className={styles.fileHint}>
+          Formatos de imagen (JPG, PNG, WebP). Recomendado hasta 10 MB por archivo.
+        </span>
+        {selectedFiles.length > 0 && (
+          <ul className={styles.fileList} aria-label="Archivos seleccionados">
+            {selectedFiles.map((name) => (
+              <li key={name} className={styles.fileChip}>
+                {name}
+              </li>
+            ))}
+          </ul>
+        )}
+        {errors.workImages?.[0] && (
+          <span id="workImages-error" className={styles.errorText}>
+            {errors.workImages[0]}
           </span>
         )}
       </div>
 
       <div className={styles.field}>
-        <label className={styles.label} htmlFor="description">
-          Cuéntanos sobre tu proyecto y qué productos llevarías *
+        <label className={styles.checkboxOption}>
+          <input
+            type="checkbox"
+            name="acceptedBases"
+            aria-invalid={Boolean(errors.acceptedBases)}
+            aria-describedby={errors.acceptedBases ? 'acceptedBases-error' : undefined}
+          />
+          <span>Estoy de acuerdo con la información entregada en las bases *</span>
         </label>
-        <textarea
-          id="description"
-          name="description"
-          required
-          className={styles.textarea}
-          aria-invalid={Boolean(errors.description)}
-          aria-describedby={errors.description ? 'description-error' : undefined}
-        />
-        {errors.description?.[0] && (
-          <span id="description-error" className={styles.errorText}>
-            {errors.description[0]}
+        {errors.acceptedBases?.[0] && (
+          <span id="acceptedBases-error" className={styles.errorText}>
+            {errors.acceptedBases[0]}
           </span>
         )}
       </div>

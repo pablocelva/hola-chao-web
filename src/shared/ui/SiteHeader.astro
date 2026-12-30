@@ -12,10 +12,10 @@ const isCurrent = (href: string) => {
 
 const links = [
   { href: '/', label: 'Inicio' },
-  { href: '/archivo', label: 'Archivo' },
-  ...(enableStore ? [{ href: '/tienda', label: 'Tienda' }] : []),
-  { href: '/info', label: 'Info' },
   { href: '/postular', label: 'Postular' },
+  { href: '/info', label: 'Info' },
+  ...(enableStore ? [{ href: '/tienda', label: 'Tienda' }] : []),
+  { href: '/archivo', label: 'Archivo' },
   { href: '/contacto', label: 'Contacto' },
 ].map((link) => ({ ...link, isCurrent: isCurrent(link.href) }));
 ---

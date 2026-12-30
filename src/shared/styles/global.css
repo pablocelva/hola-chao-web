@@ -124,6 +124,25 @@
     opacity: 1;
     transform: translateY(0);
   }
+
+  .dotted-divider {
+    height: 0.75rem;
+    border: 0;
+    margin: 0;
+    background-image: radial-gradient(circle, var(--hc-riso-magenta) 4px, transparent 5px);
+    background-size: 1.5rem 0.75rem;
+    background-repeat: repeat-x;
+    background-position: center;
+  }
+
+  .highlight-pill {
+    display: inline-block;
+    background-color: var(--hc-riso-lime);
+    color: var(--hc-ink);
+    padding: 0.15em 0.55em;
+    border-radius: var(--hc-radius-pill);
+    border: 2px solid var(--hc-border);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -134,5 +153,29 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Cursor personalizado estilo sticker risografía (fuera de @layer para ganar a cursor: pointer de CSS Modules) */
+@media (pointer: fine) {
+  html {
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 3l15 9-6.5 2L10 21 4 3z' fill='%239ee359' stroke='%23111111' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E")
+        4 3,
+      auto;
+  }
+
+  a,
+  button,
+  summary,
+  select,
+  [role='button'],
+  input[type='checkbox'],
+  input[type='radio'],
+  label {
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7-4.5-8.5-9C2.5 8.5 5 5.5 8 5.5c1.8 0 3.2 1 4 2.4.8-1.4 2.2-2.4 4-2.4 3 0 5.5 3 4.5 6.5-1.5 4.5-8.5 9-8.5 9z' fill='%23f582ff' stroke='%23111111' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E")
+        12 12,
+      pointer !important;
   }
 }

@@ -2,10 +2,11 @@
 import BaseLayout from '@shared/layouts/BaseLayout.astro';
 import FaqSection from '@shared/ui/FaqSection.astro';
 import { ARCHIVE_SEED_ITEMS } from '@modules/archive/data';
-import { CURRENT_EDITION, FEATURED_CATEGORIES } from '@modules/editions/data';
+import { CURRENT_EDITION, OFFICIAL_CATEGORIES } from '@modules/editions/data';
 import styles from './index.module.css';
 
 const pastEditions = ARCHIVE_SEED_ITEMS.slice(0, 3);
+const highlightedCategories = OFFICIAL_CATEGORIES.slice(0, 3);
 ---
 
 <BaseLayout title="Feria Hola Chao — Dibujo, Diseño y Manufactura">
@@ -13,21 +14,30 @@ const pastEditions = ARCHIVE_SEED_ITEMS.slice(0, 3);
     <section class={styles.hero} aria-labelledby="hero-title" data-reveal="visible">
       <div class={styles.metaRow}>
         <span class={styles.badge}>Concepción · Santiago · Desde 2009</span>
-        <span class={styles.badge}>{CURRENT_EDITION.entryLabel}</span>
+        <span
+          class="highlight-pill"
+          style="font-size: var(--hc-text-xs); font-weight: 800; white-space: nowrap;"
+        >
+          POSTULACIONES ABIERTAS · 13 y 14 DE FEBRERO
+        </span>
       </div>
-      <h1 id="hero-title" class={styles.title}>{CURRENT_EDITION.title}</h1>
+      <h1 id="hero-title" class={styles.title}>
+        Feria Hola Chao · <span class={styles.nowrap}>13 y 14 de Febrero</span>
+      </h1>
       <p class={styles.subtitle}>{CURRENT_EDITION.summary}</p>
       <div class={styles.ctaGroup}>
-        <a href="/postular" class={styles.primaryBtn}>Postular como expositor</a>
+        <a href="/postular" class={styles.primaryBtn}>Ver bases y postular</a>
         <a href="/info" class={styles.secondaryBtn}>Conoce la feria</a>
       </div>
     </section>
+
+    <hr class="dotted-divider" />
 
     <section aria-labelledby="que-es-title" data-reveal>
       <h2 id="que-es-title" class={styles.sectionTitle}>Qué encuentras en Hola Chao</h2>
       <div class={styles.grid}>
         {
-          FEATURED_CATEGORIES.map((item, idx) => (
+          highlightedCategories.map((item, idx) => (
             <article class={`${styles.card} ${idx === 0 ? styles.cardPink : ''}`}>
               <h3 class={styles.cardTitle}>{item.name}</h3>
               <p>{item.detail}</p>
@@ -36,6 +46,27 @@ const pastEditions = ARCHIVE_SEED_ITEMS.slice(0, 3);
         }
       </div>
     </section>
+
+    <section class={styles.ctaBanner} aria-labelledby="cta-postular-title" data-reveal>
+      <h2 id="cta-postular-title" class={styles.sectionTitle} style="margin-bottom: 0;">
+        ¿Quieres ser parte de Hola Chao?
+      </h2>
+      <p style="max-width: 56ch; text-wrap: pretty;">
+        Postula tu proyecto para el <strong class={styles.nowrap}>13 y 14 de Febrero</strong> en{' '}
+        <strong>{CURRENT_EDITION.venue}</strong> o escríbenos si tienes dudas o propuestas de
+        colaboración.
+      </p>
+      <div class={styles.ctaGroup}>
+        <a href="/postular" class={styles.primaryBtn}>Ir a postular</a>
+        <a href="/contacto" class={styles.secondaryBtn}>Ir a contacto</a>
+      </div>
+    </section>
+
+    <hr class="dotted-divider" />
+
+    <FaqSection headingId="home-faq-title" />
+
+    <hr class="dotted-divider" />
 
     <section aria-labelledby="ediciones-pasadas-title" data-reveal>
       <div class={styles.sectionHeader}>
@@ -57,22 +88,6 @@ const pastEditions = ARCHIVE_SEED_ITEMS.slice(0, 3);
             </a>
           ))
         }
-      </div>
-    </section>
-
-    <FaqSection headingId="home-faq-title" />
-
-    <section class={styles.ctaBanner} aria-labelledby="cta-final-title" data-reveal>
-      <h2 id="cta-final-title" class={styles.sectionTitle} style="margin-bottom: 0;">
-        ¿Quieres ser parte de Hola Chao?
-      </h2>
-      <p>
-        Postula tu proyecto a la próxima edición en Concepción o escríbenos si tienes dudas o
-        propuestas de colaboración.
-      </p>
-      <div class={styles.ctaGroup}>
-        <a href="/postular" class={styles.primaryBtn}>Ir a postular</a>
-        <a href="/contacto" class={styles.secondaryBtn}>Ir a contacto</a>
       </div>
     </section>
   </div>

@@ -171,6 +171,11 @@
   padding: var(--hc-space-8) var(--hc-space-6);
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
   gap: var(--hc-space-4);
+}
+
+.ctaBanner .ctaGroup {
+  justify-content: center;
 }
